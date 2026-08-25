@@ -38,10 +38,16 @@ lib/
     styles_screen.dart      Kit picker
     stats_screen.dart       Record, settings, privacy, reset
   widgets/
-    celebrant.dart          The figure, as a CustomPainter on a 120 × 182 grid
+    celebrant.dart          Paints the figure from the shared geometry
+    figure_parts.dart       GENERATED — the figure's paths
+    svg_path.dart           The small SVG path parser behind it
     stage.dart              The celebration timeline and its effects
 tool/
   generate_roar.py          Synthesises assets/audio/roar.wav from scratch
+  figure/figure.js          THE figure — edit the shapes here
+  figure/preview.html       Side-by-side preview while iterating
+  figure/sizes.html         The same figure from 340px down to 52px
+  figure/sync_figure.py     Regenerates the Dart and the landing page's copy
 docs/
   STORE_LISTING.md          Everything App Store Connect and Play Console need
   LIKENESS.md               What Suii may and may not ever ship
@@ -76,13 +82,33 @@ so re-running it reproduces the exact same file.
 python3 tool/generate_roar.py
 ```
 
-### The figure
+### The figure has one source
 
-`lib/widgets/celebrant.dart` draws a faceless, hairless, numberless figure
-on a 120 × 182 grid. It is deliberately not a likeness of any real person,
-and the same path data is used in the landing page and the Figma file so
-the three can never disagree. See [`docs/LIKENESS.md`](docs/LIKENESS.md)
-for the rules that govern every asset in this repo.
+The celebrant has to exist in three places — the Flutter painter, the
+landing page and the Figma file — and the thing that must never happen is
+the three drifting apart. So it is authored once, as SVG, in
+`tool/figure/figure.js`:
+
+```sh
+open tool/figure/preview.html          # iterate against the old version
+open tool/figure/sizes.html            # check it still reads at 52px
+python3 tool/figure/sync_figure.py     # regenerate everything downstream
+flutter test --update-goldens          # the motion goldens move with it
+```
+
+Rather than take an SVG dependency to render it, `svg_path.dart` parses
+the handful of commands the figure uses (moveto, lineto, cubic, quadratic,
+close — absolute and relative) and refuses anything else instead of
+quietly mis-drawing it. The paths are parsed once and cached; only the
+fill colours change between kits.
+
+Colours live in `lib/kit.dart` rather than in the generated file, so they
+can reference the app's own theme — and `test/kit_palette_test.dart` pins
+them against `tool/figure/figure.json` so that split cannot drift either.
+
+The figure is a stylized athlete at realistic proportions with no face, no
+number and no crest. See [`docs/LIKENESS.md`](docs/LIKENESS.md) for the
+rules that govern every asset in this repo.
 
 ## Privacy
 

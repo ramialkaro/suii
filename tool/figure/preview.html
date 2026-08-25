@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#0b0e14;color:#8b93a4;font:13px/1.4 -apple-system,sans-serif}
+  #wrap{display:flex;gap:0;align-items:flex-end;padding:0}
+  .cell{position:relative;width:400px;height:640px;display:grid;place-items:end center;
+        background:radial-gradient(ellipse at 50% 20%,#17202e,#080a0f 62%)}
+  .cell:after{content:attr(data-label);position:absolute;top:10px;left:12px;font-size:11px;
+              letter-spacing:.14em;text-transform:uppercase;color:#5d6577}
+  .turf{position:absolute;inset:auto 0 0;height:26%;
+        background:linear-gradient(transparent,rgba(31,214,122,.14) 50%,rgba(31,214,122,.04));
+        border-top:1px solid rgba(31,214,122,.14)}
+  svg{position:relative;margin-bottom:60px}
+  .grid line{stroke:rgba(245,197,24,.18);stroke-width:.5}
+</style>
+<div id="wrap">
+  <div class="cell" data-label="new — detailed"><div class="turf"></div>
+    <svg id="new" viewBox="0 0 240 400" width="240" height="400"></svg>
+  </div>
+  <div class="cell" data-label="new — with guides"><div class="turf"></div>
+    <svg id="guides" viewBox="0 0 240 400" width="240" height="400"></svg>
+  </div>
+  <div class="cell" data-label="old — pictogram"><div class="turf"></div>
+    <svg viewBox="0 0 120 182" width="158" height="240">
+      <path d="M51 98 46 138 42 172" fill="none" stroke="#F4F6FA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M69 98 74 138 78 172" fill="none" stroke="#F4F6FA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M47 46 37 72 33.5 95" fill="none" stroke="#F4F6FA" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M73 46 83 72 86.5 95" fill="none" stroke="#F4F6FA" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse fill="#F5C518" cx="39" cy="175" rx="9.5" ry="4.6" transform="rotate(-7 39 175)"/>
+      <ellipse fill="#F5C518" cx="81" cy="175" rx="9.5" ry="4.6" transform="rotate(7 81 175)"/>
+      <circle fill="#F4F6FA" cx="60" cy="21" r="11.5"/>
+      <path fill="#F4F6FA" d="M56 31h8v6h-8Z"/>
+      <path fill="#F5C518" d="M60 34c-8.4 0-14.6 2.6-18.2 5.7-1.9 1.6-2.8 3.4-2.8 5.3l1.4 42.6c0 2.3 1.9 4.1 4.2 4.1h30.8c2.3 0 4.2-1.8 4.2-4.1L81 45c0-1.9-.9-3.7-2.8-5.3C74.6 36.6 68.4 34 60 34Z"/>
+      <path fill="#F4F6FA" d="M40.6 86h38.8l-1.4 20.2c-.1 1.7-1.5 3-3.2 3h-29.6c-1.7 0-3.1-1.3-3.2-3Z"/>
+    </svg>
+  </div>
+</div>
+<script type="module">
+import { figureSvg, LANDMARKS } from './figure.js'
+document.getElementById('new').innerHTML = figureSvg()
+document.getElementById('guides').innerHTML = figureSvg() +
+  '<g class="grid">' + LANDMARKS.map(y => `<line x1="0" y1="${y}" x2="240" y2="${y}"/>`).join('') +
+  '<line x1="120" y1="0" x2="120" y2="400"/></g>'
+</script>

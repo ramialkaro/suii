@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#0b0e14;color:#5d6577;font:11px/1.4 -apple-system,sans-serif}
+  #wrap{display:flex;gap:36px;align-items:flex-end;padding:40px 40px 30px}
+  .cell{position:relative;display:grid;place-items:end center;
+        background:radial-gradient(ellipse at 50% 20%,#17202e,#080a0f 62%);border-radius:12px;padding:0 22px 34px}
+  .cap{position:absolute;bottom:8px;left:0;right:0;text-align:center;letter-spacing:.1em;text-transform:uppercase}
+  .kits{display:flex;gap:26px;align-items:flex-end;padding:0 40px 40px}
+</style>
+<div id="wrap"></div>
+<div class="kits" id="kits"></div>
+<script type="module">
+import { figureSvg } from './figure.js'
+const svg = (h, kit) => `<svg viewBox="0 0 240 400" width="${h*240/400}" height="${h}">${figureSvg(kit)}</svg>`
+document.getElementById('wrap').innerHTML = [340, 208, 130, 84, 52].map(h =>
+  `<div class="cell" style="height:${h+70}px">${svg(h,'home')}<span class="cap">${h}px</span></div>`).join('')
+document.getElementById('kits').innerHTML = ['home','away','night','champion'].map(k =>
+  `<div class="cell" style="height:278px">${svg(208,k)}<span class="cap">${k}</span></div>`).join('')
+</script>

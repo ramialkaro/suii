@@ -34,6 +34,8 @@ class StageState extends State<Stage> with SingleTickerProviderStateMixin {
   /// The frame the boots hit the turf, as a fraction of the timeline.
   static const _impact = 0.62;
 
+  static const _figureHeight = 232.0;
+
   late final AnimationController _controller = AnimationController(vsync: this, duration: _duration);
   final _sparks = List.generate(12, (i) => _Spark.forIndex(i));
   bool _hasCelebrated = false;
@@ -153,14 +155,14 @@ class StageState extends State<Stage> with SingleTickerProviderStateMixin {
               child: Transform(
                 alignment: Alignment.bottomCenter,
                 transform: Matrix4.diagonal3Values(_turnWidth(turn) * (2 - squashY), squashY, 1),
-                child: Celebrant(kit: widget.kit, height: 208),
+                child: Celebrant(kit: widget.kit, height: _figureHeight),
               ),
             ),
           ),
           Transform.scale(
             scaleX: reduceMotion ? 1 : _shadowScale(t),
             child: CustomPaint(
-              size: const Size(120, 24),
+              size: const Size(_figureHeight * Celebrant.aspect * 0.86, 24),
               painter: _ShadowPainter(alpha: reduceMotion ? 0.5 : _shadowAlpha(t)),
             ),
           ),
