@@ -84,7 +84,9 @@ trademark — see `LIKENESS.md`.)
 - Totals, best combo, chosen kit and the sound/haptics switches are stored
   in the platform preference store on device only.
 - No `NSUserTrackingUsageDescription`, because ATT does not apply.
-- Privacy policy URL: `https://<landing-page-domain>/privacy`
+- Privacy policy URL: `https://suii.ramialkaro.fi/privacy`
+- Support URL: `https://suii.ramialkaro.fi/support`
+- Marketing URL: `https://suii.ramialkaro.fi`
 
 ## Review notes
 

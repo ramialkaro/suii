@@ -10,7 +10,8 @@ longer streak.
 No account. No analytics. No network calls at all — Suii works in
 airplane mode because it never had anywhere to phone home to.
 
-- **Landing page:** [`ramialkaro/suii-landing-page`](https://github.com/ramialkaro/suii-landing-page)
+- **Site:** [suii.ramialkaro.fi](https://suii.ramialkaro.fi)
+- **Landing page source:** [`ramialkaro/suii-landing-page`](https://github.com/ramialkaro/suii-landing-page)
 - **Design file:** [Suii on Figma](https://www.figma.com/design/yVJ8my3KQszjpeYZ4Wzydm)
 - **Bundle ID / Application ID:** `fi.ramialkaro.suii`
 
